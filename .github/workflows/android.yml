@@ -60,6 +60,9 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
+      - name: Install OpenSSL build dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq pkg-config libssl-dev
+
       - name: Cache cargo-quad-apk
         id: quad-apk-cache
         uses: actions/cache@v4
@@ -71,7 +74,7 @@ jobs:
         if: steps.quad-apk-cache.outputs.cache-hit != 'true'
         run: |
           cargo +1.95.0 install --git https://github.com/hoklims/cargo-quad-apk \
-            --rev "$QUAD_APK_REV" --locked
+            --rev "$QUAD_APK_REV" --locked cargo-quad-apk
 
       - name: Run unit tests
         run: cargo test --lib
