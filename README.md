@@ -78,7 +78,7 @@ Kebutuhan:
 ```sh
 rustup target add aarch64-linux-android x86_64-linux-android
 cargo +1.95.0 install --git https://github.com/hoklims/cargo-quad-apk \
-  --rev bdb61325ce1aecf09ed8969690f53c86c846c118 --locked
+  --rev bdb61325ce1aecf09ed8969690f53c86c846c118 --locked cargo-quad-apk
 
 export ANDROID_HOME=/path/ke/android-sdk
 export NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
